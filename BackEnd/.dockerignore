@@ -1,0 +1,7 @@
+venv
+**/__pycache__
+**/*.pyc
+static
+run_local.ps1
+*.log
+.env

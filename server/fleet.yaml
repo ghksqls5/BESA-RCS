@@ -1,0 +1,62 @@
+# Board inventory.
+#
+# 2026-11-25: reset for the BESA restart. The old vesa-lamp1..11 boards were
+# powered off and removed; the previous list is backed up at
+# Desktop\BESA_LAMP_S3\backup\server_fleet_before_reset_20261125.yaml.
+#
+# New boards are named besa-lampN (BESA_LAMP_S3 firmware, Waveshare
+# ESP32-S3-Relay-1CH, one relay channel). Add them here as they are provisioned:
+#
+#   besa-lamp1:
+#     label: "1번 램프"
+#     channels:
+#       1: lamp1
+#
+# Boards not listed here still work -- they show up with known: false and their
+# channels are addressable by number instead of by alias.
+
+boards:
+  besa-lamp1:
+    label: "1번 램프"   # 192.168.30.201, MAC 44:BD:8D:78:02:58, S3 1CH
+    channels:
+      1: lamp1
+  besa-lamp2:
+    label: "2번 램프"   # 192.168.30.202, MAC 44:BD:8D:78:09:C8, S3 1CH
+    channels:
+      1: lamp2
+  besa-lamp3:
+    label: "3번 램프"   # 192.168.30.203, MAC 44:BD:8D:78:11:44, S3 1CH
+    channels:
+      1: lamp3
+  besa-lamp4:
+    label: "4번 램프"   # 192.168.30.204, MAC 44:BD:8D:78:12:0C, S3 1CH
+    channels:
+      1: lamp4
+  besa-lamp5:
+    label: "5번 램프"   # 192.168.30.205, MAC 44:BD:8D:78:12:B0, S3 1CH (replaced 11:E0 on 2026-11-25)
+    channels:
+      1: lamp5
+  besa-lamp6:
+    label: "6번 램프"   # 192.168.30.206, MAC 44:BD:8D:78:05:BC, S3 1CH
+    channels:
+      1: lamp6
+  besa-lamp7:
+    label: "7번 램프"   # 192.168.30.207, MAC 44:BD:8D:78:0B:64, S3 1CH
+    channels:
+      1: lamp7
+  besa-lamp8:
+    label: "8번 램프"   # 192.168.30.208, MAC 44:BD:8D:78:11:E0, S3 1CH (ex-lamp5 board, reused 2026-11-26)
+    channels:
+      1: lamp8
+  besa-lamp9:
+    label: "9번 램프"   # 192.168.30.209, MAC 44:BD:8D:78:07:64, S3 1CH
+    channels:
+      1: lamp9
+  besa-lamp10:
+    label: "10번 램프"   # 192.168.30.210, MAC 44:BD:8D:78:0B:44, S3 1CH
+    channels:
+      1: lamp10
+  besa-lamp11:
+    label: "11번 램프"   # 192.168.30.211, MAC 44:BD:8D:78:11:D4, S3 1CH
+    channels:
+      1: lamp11

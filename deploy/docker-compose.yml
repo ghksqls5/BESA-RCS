@@ -1,0 +1,53 @@
+# BESA RCS — 현장 서버(우분투) 실행용 compose
+#
+# 이미지는 노트북에서 빌드해 보낸다 (루트 서버배포.ps1). 서버에는 소스 코드가 없다.
+# 버전은 같은 폴더의 .env 의 VERSION 으로 정한다 — 되돌릴 땐 VERSION 만 바꾸고 up -d.
+#
+# backend·lamp 는 host 네트워크:
+#   - DB(호스트 MariaDB), 램프 서버, 백엔드가 서로 127.0.0.1 로 통신 (코드 기본값 그대로)
+#   - 램프 서버는 mDNS 로 보드를 찾아야 해서 host 네트워크가 필수
+# 데이터(맵 이미지·설정·램프 상태·백업)는 ./data 아래에 두어 이미지 교체와 무관하게 유지된다.
+
+services:
+  backend:
+    image: besa-backend:${VERSION}
+    network_mode: host
+    environment:
+      - TZ=Asia/Seoul
+      - DB_HOST=127.0.0.1
+      - DB_PORT=3306
+      - DB_USER=${DB_USER:-root}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME:-rcs_vesa_db}
+      - LAMP_API_URL=http://127.0.0.1:8000
+      - LOG_DIR=/app/logs
+    volumes:
+      - ./data/static:/app/static
+      - ./data/default_area.json:/app/default_area.json
+      - ./backup:/backup
+      - ./data/logs:/app/logs   # 앱 로그 파일 (배포해도 유지, 2026-12-01)
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  lamp:
+    image: besa-lamp:${VERSION}
+    network_mode: host
+    environment:
+      - TZ=Asia/Seoul
+      - VESALAMP_RCS_URL=http://127.0.0.1:8002
+    volumes:
+      - ./data/lamp:/data
+    restart: unless-stopped
+
+  frontend:
+    image: besa-frontend:${VERSION}
+    ports:
+      - "3002:3002"
+    environment:
+      - TZ=Asia/Seoul
+    restart: unless-stopped
